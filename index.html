@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Riya Verma | Data Analyst | Python &amp; AI/ML Enthusiast</title>
+<meta name="description" content="Portfolio of Riya Verma, an aspiring Data Analyst building practical projects in Python, SQL, Machine Learning and Generative AI.">
+<meta name="theme-color" content="#161616">
+<!-- Inline SVG favicon: "RV" monogram in the blue-to-purple gradient -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23F0578A'/%3E%3Cstop offset='1' stop-color='%23FF9A3D'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23161616'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='26' font-weight='700' text-anchor='middle' fill='url(%23g)'%3ERV%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+/* ===== Design tokens (edit colors here) ===== */
+:root{
+  --bar:#161616; --glass:rgba(20,14,26,.62); --pill:rgba(60,30,55,.72);
+  --pink:#F0578A; --coral:#FF7A59; --orange:#FF9A3D; --gold:#FFC21A; --violet:#7B8FD0;
+  --text:#F9FAFB; --muted:#C9BFD0; --line:rgba(255,255,255,.10);
+  --grad:linear-gradient(135deg,#F0578A,#FF9A3D 60%,#FFC21A);   /* pink > orange > yellow highlight */
+  --grad2:linear-gradient(135deg,#F0578A,#FF9A3D);
+  --font:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:#0f0a14;color:var(--text);font:400 1rem/1.7 var(--font);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--font);line-height:1.15;margin:0}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+section{padding:64px 0}
+@media(min-width:768px){section{padding:96px 0}}
+.eyebrow{font-size:.78rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.title{font-size:clamp(1.75rem,4vw,2.75rem);font-weight:700;margin-bottom:40px}
+
+/* ===== Sunset scene: fixed full-viewport SVG behind everything ===== */
+.scene{position:fixed;inset:0;z-index:-1;overflow:hidden;background:#3a2150}
+.scene svg{width:100%;height:100%;display:block}
+.clouds{animation:cdrift 55s ease-in-out infinite alternate}
+@keyframes cdrift{to{transform:translateX(48px)}}
+/* Dark veil below the hero so text stays readable; the glow shows through faintly */
+.after{background:linear-gradient(rgba(15,10,20,.70),rgba(15,10,20,.88))}
+
+/* ===== Pill buttons (signature element) ===== */
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 20px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;color:#fff;background:var(--pill);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.12);cursor:pointer;transition:transform .25s,background .25s,filter .25s}
+.btn:hover{transform:translateY(-2px);background:rgba(92,50,82,.85)}
+.btn svg{width:18px;height:18px;flex:none}
+.btn.solid{background:var(--grad2);border-color:transparent;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.btn.solid:hover{background:var(--grad2);filter:brightness(1.1)}
+/* Placeholder state: dashed outline, never a fake link */
+.btn.ph{border:1.5px dashed rgba(255,194,26,.75);background:rgba(60,30,55,.5);color:#FFD86B}
+.btn.ph:hover{background:rgba(255,194,26,.12)}
+
+/* ===== Top bar ===== */
+header{position:sticky;top:0;z-index:50;background:var(--bar);border-bottom:1px solid rgba(255,255,255,.06)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:60px}
+.author{display:flex;align-items:center;gap:10px;min-height:44px;text-decoration:none}
+.avatar{width:34px;height:34px;border-radius:50%;background:var(--grad2);display:grid;place-items:center;font-size:.8rem;font-weight:700}
+.author strong{font-weight:600;font-size:.98rem}
+.author .dot,.author .role-s{color:var(--muted);font-size:.88rem}
+@media(max-width:479px){.author .dot,.author .role-s{display:none}}
+.links{display:none;list-style:none;margin:0;padding:0;gap:4px}
+.links a{display:flex;align-items:center;min-height:44px;padding:0 14px;color:var(--muted);text-decoration:none;font-size:.95rem;font-weight:500;border-radius:999px;transition:color .2s,background .2s}
+.links a:hover{color:#fff}
+.links a.active{color:#fff;background:rgba(255,255,255,.10)}
+.burger{width:44px;height:44px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:transparent;color:#fff;cursor:pointer;display:grid;place-items:center}
+.burger svg{width:22px;height:22px}
+.links.open{display:flex;flex-direction:column;position:absolute;top:60px;left:0;right:0;padding:12px 24px 20px;background:var(--bar);border-bottom:1px solid rgba(255,255,255,.06)}
+@media(min-width:820px){.burger{display:none}.links{display:flex}}
+
+/* ===== Hero ===== */
+.hero{position:relative;min-height:calc(100vh - 60px);min-height:calc(100svh - 60px);display:flex;padding:0}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(15,10,20,.5),rgba(15,10,20,0) 68%)}
+.hero-in{position:relative;z-index:1;width:100%;display:flex;flex-direction:column;justify-content:space-between;gap:48px;padding-top:28px;padding-bottom:14vh}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.hero-text{max-width:680px;text-shadow:0 2px 18px rgba(40,10,40,.4)}
+.pill{display:inline-block;padding:6px 16px;border:1px solid rgba(255,255,255,.14);background:var(--pill);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:999px;font-size:.85rem;font-weight:600;margin-bottom:20px;text-shadow:none}
+.hero h1{font-size:clamp(2.5rem,7vw,5rem);font-weight:800;letter-spacing:-.025em;color:#fff}
+.role{font-size:clamp(1.1rem,2.5vw,1.45rem);font-weight:600;margin-top:12px}
+.typed{margin-top:8px;font-size:1.05rem;font-weight:600;color:var(--gold);min-height:1.7em}
+.typed span::after{content:"";display:inline-block;width:2px;height:1.1em;background:var(--gold);margin-left:3px;vertical-align:-.15em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.pitch{margin-top:20px;font-size:1.1rem;color:#fff}
+.tagline{margin-top:14px;font-weight:600;color:#FFE9C2}
+
+/* ===== Glass panels & cards ===== */
+.panel,.card{background:var(--glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.about{display:grid;gap:32px}
+@media(min-width:900px){.about{grid-template-columns:1.6fr 1fr}}
+.bio{font-size:1.05rem;color:#E9E1EE;max-width:68ch}
+.panel{padding:28px;align-self:start}
+.panel h3{font-size:1.1rem;margin-bottom:16px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:0;padding:0}
+.chip{padding:6px 14px;border-radius:999px;font-size:.88rem;background:rgba(240,87,138,.15);border:1px solid rgba(240,87,138,.38);color:#FFD6E2}
+.chips.alt .chip{background:rgba(123,143,208,.16);border-color:rgba(123,143,208,.42);color:#DDE3FA}
+
+.grid{display:grid;gap:20px}
+.grid.three{grid-template-columns:1fr}
+@media(min-width:640px){.grid.three{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){.grid.three{grid-template-columns:repeat(3,1fr)}}
+.card{padding:28px;transition:transform .3s,box-shadow .3s}
+.card:hover{transform:translateY(-4px)}
+.icon{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--grad2);margin-bottom:18px}
+.icon svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font-size:1.2rem;margin-bottom:8px}
+.card p{color:var(--muted);font-size:.98rem}
+
+/* ===== Skills ===== */
+.skills{display:grid;gap:16px}
+@media(min-width:768px){.skills{grid-template-columns:repeat(2,1fr);gap:20px 28px}}
+.skill{padding:20px 24px}
+.skill-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:12px}
+.skill-top strong{font-size:1.05rem}
+.skill-top span{font-size:.85rem;color:#FFD36B;font-weight:600}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.steps i{height:8px;border-radius:99px;background:rgba(255,255,255,.12);position:relative;overflow:hidden}
+.steps i::after{content:"";position:absolute;inset:0;background:var(--grad);transform:scaleX(0);transform-origin:left;transition:transform .7s ease}
+.skill.in .steps i.on::after{transform:scaleX(1)}
+.skill.in .steps i.on:nth-child(2)::after{transition-delay:.2s}
+.skill.in .steps i.on:nth-child(3)::after{transition-delay:.4s}
+.legend{margin-top:20px;font-size:.88rem;color:var(--muted)}
+
+/* ===== Projects ===== */
+.project{position:relative;display:flex;flex-direction:column;gap:14px}
+.project::before{content:"";position:absolute;inset:-1px;border-radius:20px;padding:1px;background:var(--grad);opacity:0;transition:opacity .3s;pointer-events:none;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.project:hover{box-shadow:0 0 36px rgba(255,122,89,.28),0 10px 30px rgba(0,0,0,.35)}
+.project:hover::before{opacity:1}
+.badge{width:36px;height:36px;border-radius:10px;background:var(--grad2);display:grid;place-items:center;font-weight:700;font-size:.95rem}
+.project h3{font-size:1.25rem}
+.project dt{font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.project dd{margin:0 0 12px;color:var(--muted);font-size:.96rem}
+.project .chips{margin-bottom:6px}
+.project .btn{margin-top:auto;align-self:flex-start}
+
+/* ===== Contact / footer ===== */
+.contact{text-align:center}
+.contact .title{margin-bottom:16px}
+.contact p.lead{color:var(--muted);max-width:520px;margin:0 auto 32px}
+.contact .cta{justify-content:center}
+footer{background:rgba(15,10,20,.92);border-top:1px solid var(--line);padding:32px 0;text-align:center;color:var(--muted);font-size:.88rem}
+footer small{display:block;margin:6px 0 14px;font-size:.82rem}
+footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;color:#FFD36B;text-decoration:none}
+
+/* ===== Scroll reveal ===== */
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .rv{opacity:1;transform:none}
+  .steps i.on::after{transform:scaleX(1)}
+}
+</style>
+</head>
+<body>
+<!-- Sunset scene: all CSS/SVG, no images. Horizon sits at y=684 of 900 (about 76%) -->
+<div class="scene" aria-hidden="true"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A2C6B"/><stop offset=".2" stop-color="#6B3A7A"/><stop offset=".4" stop-color="#E8507A"/><stop offset=".62" stop-color="#FF7A59"/><stop offset=".82" stop-color="#FF9A3D"/><stop offset=".95" stop-color="#FFC21A"/><stop offset="1" stop-color="#FFD84D"/></linearGradient>
+<radialGradient id="pk"><stop offset="0" stop-color="#F0678A" stop-opacity=".9"/><stop offset="1" stop-color="#F0678A" stop-opacity="0"/></radialGradient>
+<radialGradient id="bv"><stop offset="0" stop-color="#D9D6F5" stop-opacity=".95"/><stop offset=".35" stop-color="#7B8FD0" stop-opacity=".8"/><stop offset=".7" stop-color="#5B6FB8" stop-opacity=".45"/><stop offset="1" stop-color="#5B6FB8" stop-opacity="0"/></radialGradient>
+<radialGradient id="hz"><stop offset="0" stop-color="#FFF3B0" stop-opacity=".95"/><stop offset=".45" stop-color="#FFC21A" stop-opacity=".6"/><stop offset="1" stop-color="#FF9A3D" stop-opacity="0"/></radialGradient>
+<linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B8405F"/><stop offset="1" stop-color="#5A2A4A"/></linearGradient>
+<linearGradient id="sand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A3A3A"/><stop offset="1" stop-color="#2A1F2A"/></linearGradient>
+<filter id="wisp" x="-10%" y="-20%" width="120%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".008 .03" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="46" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation="6"/></filter>
+<filter id="soft"><feGaussianBlur stdDeviation="2"/></filter>
+<filter id="blur30" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="30"/></filter>
+</defs>
+<rect width="1600" height="684" fill="url(#sky)"/>
+<ellipse cx="260" cy="170" rx="620" ry="300" fill="url(#pk)"/>
+<ellipse cx="1260" cy="150" rx="460" ry="230" fill="url(#bv)"/>
+<ellipse cx="800" cy="684" rx="1000" ry="150" fill="url(#hz)"/>
+<g class="clouds"><g filter="url(#wisp)"><ellipse cx="300" cy="130" rx="420" ry="34" transform="rotate(-14 300 130)" fill="#4A2C6B" opacity="0.55"/><ellipse cx="700" cy="90" rx="380" ry="26" transform="rotate(-16 700 90)" fill="#6B3A7A" opacity="0.5"/><ellipse cx="1000" cy="330" rx="500" ry="30" transform="rotate(-15 1000 330)" fill="#6B3A7A" opacity="0.4"/><ellipse cx="250" cy="330" rx="460" ry="40" transform="rotate(-16 250 330)" fill="#F0678A" opacity="0.6"/><ellipse cx="650" cy="260" rx="520" ry="28" transform="rotate(-17 650 260)" fill="#FF8FA8" opacity="0.45"/><ellipse cx="450" cy="470" rx="520" ry="34" transform="rotate(-15 450 470)" fill="#FF7A59" opacity="0.55"/><ellipse cx="500" cy="580" rx="600" ry="26" transform="rotate(-9 500 580)" fill="#FFB05A" opacity="0.6"/><ellipse cx="1000" cy="560" rx="520" ry="22" transform="rotate(-10 1000 560)" fill="#FFD84D" opacity="0.5"/><ellipse cx="300" cy="640" rx="420" ry="14" transform="rotate(-5 300 640)" fill="#FFE08A" opacity="0.5"/><ellipse cx="1250" cy="170" rx="260" ry="18" transform="rotate(-18 1250 170)" fill="#D9D6F5" opacity="0.7"/><ellipse cx="1100" cy="240" rx="380" ry="14" transform="rotate(-16 1100 240)" fill="#FFFFFF" opacity="0.25"/></g>
+<g fill="#5A2A4A" opacity=".7" filter="url(#soft)"><ellipse cx="520" cy="672" rx="70" ry="9"/><ellipse cx="610" cy="664" rx="40" ry="6"/><ellipse cx="930" cy="668" rx="90" ry="8"/><ellipse cx="1050" cy="660" rx="50" ry="6"/></g></g>
+<!-- Far ridge, snowy tops, headland -->
+<path d="M1150 684L1210 662 1260 668 1330 626 1372 640 1430 606 1490 640 1540 628 1600 650V684Z" fill="#8C7FA8" opacity=".92"/>
+<path d="M1316 636L1330 626 1346 638 1334 634 1326 640ZM1412 618L1430 606 1448 620 1436 616 1428 624 1420 616Z" fill="#EDE7F6"/>
+<path d="M1380 688L1420 664 1470 660 1530 668 1600 664V690Z" fill="#6B5A7A"/>
+<!-- Ocean -->
+<rect y="684" width="1600" height="216" fill="url(#sea)"/>
+<ellipse cx="520" cy="702" rx="420" ry="40" fill="#FFB070" opacity=".5" filter="url(#blur30)"/>
+<path d="M0 700H520M40 714H430M120 730H600M0 748H380M200 772H700M60 800H460M240 832H640" stroke="#FFD0C0" stroke-opacity=".18" stroke-width="2" fill="none" stroke-dasharray="70 36 140 30"/>
+<!-- Black-sand beach with foam line -->
+<path d="M760 900C900 840 1100 760 1340 684H1600V900Z" fill="url(#sand)"/>
+<path d="M760 900C900 840 1100 760 1340 684" fill="none" stroke="#F8E8E4" stroke-opacity=".6" stroke-width="3" filter="url(#soft)"/>
+</svg></div>
+
+<header>
+  <nav class="wrap nav" aria-label="Main navigation">
+    <a class="author" href="#top"><span class="avatar" aria-hidden="true">RV</span><strong>Riya Verma</strong><span class="dot" aria-hidden="true">·</span><span class="role-s">Data Analyst</span></a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="links">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <ul class="links" id="links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#interests">Interests</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- ===== HERO ===== -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero-in">
+    <div class="cta">
+      <a class="btn solid" href="#projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>View Projects</a>
+      <a class="btn" href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Contact Me</a>
+    </div>
+    <div class="hero-text">
+      <span class="pill">Aspiring Data Analyst</span>
+      <h1 id="hero-title">Riya Verma</h1>
+      <p class="role">Data Analyst | Python &amp; AI/ML Enthusiast</p>
+      <p class="typed" aria-label="Exploring Data Analytics, Python, SQL, Machine Learning and Generative AI"><span id="typed">Data Analytics</span></p>
+      <p class="pitch">I'm an enthusiastic learner exploring the world of data analytics and artificial intelligence, building practical projects and developing skills to solve real-world problems through data.</p>
+      <p class="tagline">Learning Today. Building Tomorrow. Exploring the World of Data &amp; AI.</p>
+    </div>
+  </div>
+</section>
+<div class="after">
+
+<!-- ===== ABOUT ===== -->
+<section id="about" aria-labelledby="about-t">
+  <div class="wrap">
+    <p class="eyebrow rv">About</p>
+    <h2 class="title rv" id="about-t">A little about me</h2>
+    <div class="about">
+      <p class="bio rv">Hi! I'm Riya, an aspiring Data Analyst with a strong interest in technology, programming, and artificial intelligence. I'm currently building my technical foundation in Python, SQL, Statistics, Data Analytics, and Machine Learning. I believe the best way to learn technology is by applying it, which is why I'm continuously working on hands-on projects and experimenting with real-world datasets. Although I'm at the beginning of my professional journey, I'm passionate about learning, solving problems, and turning theoretical knowledge into practical solutions. My goal is to grow into a skilled data professional who can create meaningful impact through data-driven thinking.</p>
+      <aside class="panel rv" aria-labelledby="learn-t">
+        <h3 id="learn-t">Currently learning</h3>
+        <ul class="chips">
+          <li class="chip">Python</li><li class="chip">SQL</li><li class="chip">Statistics</li>
+          <li class="chip">Data Analytics</li><li class="chip">Machine Learning</li><li class="chip">Generative AI</li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ===== INTERESTS ===== -->
+<section id="interests" aria-labelledby="int-t">
+  <div class="wrap">
+    <p class="eyebrow rv">Areas of Interest</p>
+    <h2 class="title rv" id="int-t">What I'm exploring</h2>
+    <div class="grid three">
+      <article class="card rv">
+        <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+        <h3>Data Analytics</h3><p>Exploring datasets, identifying patterns, performing exploratory data analysis, and communicating insights.</p>
+      </article>
+      <article class="card rv">
+        <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></div>
+        <h3>Python Programming</h3><p>Python fundamentals, data structures, Pandas, NumPy, and data visualization.</p>
+      </article>
+      <article class="card rv">
+        <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></div>
+        <h3>SQL &amp; Database Management</h3><p>SQL queries, joins, aggregations, subqueries, and database operations.</p>
+      </article>
+      <article class="card rv">
+        <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><path d="M7 6.5l3.5 4M7 17.5l3.5-4M14 12h3"/></svg></div>
+        <h3>Machine Learning</h3><p>Supervised and unsupervised learning, model building, and evaluation.</p>
+      </article>
+      <article class="card rv">
+        <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg></div>
+        <h3>Generative AI</h3><p>Large language models, prompt engineering, and AI-powered applications.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SKILLS (stage labels only; no invented percentages) ===== -->
+<section id="skills" aria-labelledby="sk-t">
+  <div class="wrap">
+    <p class="eyebrow rv">Skills</p>
+    <h2 class="title rv" id="sk-t">Skills I'm Building</h2>
+    <!-- data-level: 1 = Learning/Exploring, 2 = Practicing, 3 = Building projects -->
+    <div class="skills" id="skillList"></div>
+    <p class="legend rv">Stages: Learning → Practicing → Building projects. These show where I am today, not a final level.</p>
+  </div>
+</section>
+
+<!-- ===== PROJECTS ===== -->
+<section id="projects" aria-labelledby="pr-t">
+  <div class="wrap">
+    <p class="eyebrow rv">Projects</p>
+    <h2 class="title rv" id="pr-t">Things I've built while learning</h2>
+    <div class="grid three">
+      <article class="card project rv">
+        <div class="badge" aria-hidden="true">1</div>
+        <h3>Exploratory Data Analysis – Sales Dataset</h3>
+        <dl><dt>What I did</dt><dd>Used Python, Pandas, and Matplotlib to explore a sample sales dataset, identify trends, and understand customer purchasing patterns.</dd>
+        <dt>Key Learning</dt><dd></dd></dl>
+        <ul class="chips alt"><li class="chip">Data cleaning</li><li class="chip">EDA</li><li class="chip">Data visualization</li><li class="chip">Extracting insights</li></ul>
+        <!-- PLACEHOLDER: set CONFIG.projects[0] in the script below -->
+        <a class="btn ph" href="#" data-ph="project" data-i="0" data-label="View Project on GitHub" data-empty="View Project on GitHub (add link)">View Project on GitHub (add link)</a>
+      </article>
+      <article class="card project rv">
+        <div class="badge" aria-hidden="true">2</div>
+        <h3>SQL Business Insights Project</h3>
+        <dl><dt>What I did</dt><dd>Practiced SQL queries on a sample business database to analyze revenue, customer activity, and product performance.</dd>
+        <dt>Key Learning</dt><dd></dd></dl>
+        <ul class="chips alt"><li class="chip">SQL joins</li><li class="chip">GROUP BY</li><li class="chip">Aggregate functions</li><li class="chip">Subqueries</li><li class="chip">Analytical thinking</li></ul>
+        <a class="btn ph" href="#" data-ph="project" data-i="1" data-label="View Project on GitHub" data-empty="View Project on GitHub (add link)">View Project on GitHub (add link)</a>
+      </article>
+      <article class="card project rv">
+        <div class="badge" aria-hidden="true">3</div>
+        <h3>Student Performance Prediction</h3>
+        <dl><dt>What I did</dt><dd>Built a beginner-level machine learning project to explore how different factors influence student performance using a sample dataset.</dd>
+        <dt>Key Learning</dt><dd></dd></dl>
+        <ul class="chips alt"><li class="chip">Data preprocessing</li><li class="chip">Feature selection</li><li class="chip">Model training</li><li class="chip">Model evaluation</li></ul>
+        <a class="btn ph" href="#" data-ph="project" data-i="2" data-label="View Project on GitHub" data-empty="View Project on GitHub (add link)">View Project on GitHub (add link)</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PERSONAL INTERESTS ===== -->
+<section aria-labelledby="pi-t">
+  <div class="wrap">
+    <p class="eyebrow rv">Personal Interests</p>
+    <h2 class="title rv" id="pi-t">Beyond the code</h2>
+    <ul class="chips rv">
+      <li class="chip">Exploring new technologies and tools</li>
+      <li class="chip">Solving analytical and logical problems</li>
+      <li class="chip">Building small projects to strengthen practical knowledge</li>
+      <li class="chip">Learning about artificial intelligence and emerging technologies</li>
+      <li class="chip">Sharing my learning journey with the tech community</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact" class="contact" aria-labelledby="ct-t">
+  <div class="wrap">
+    <p class="eyebrow rv">Contact</p>
+    <h2 class="title rv" id="ct-t">Let's connect</h2>
+    <p class="lead rv">I'd love to hear from you, whether it's feedback, an idea, or a chance to learn together.</p>
+    <div class="cta rv">
+      <a class="btn solid" href="mailto:riyav9035@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</a>
+      <!-- PLACEHOLDERS: fill in CONFIG in the script below; these upgrade to real links automatically -->
+      <a class="btn ph" href="#" data-ph="linkedin" data-label="LinkedIn" data-empty="Add LinkedIn URL">Add LinkedIn URL</a>
+      <a class="btn ph" href="#" data-ph="github" data-label="GitHub" data-empty="Add GitHub URL">Add GitHub URL</a>
+      <a class="btn ph" href="#" data-ph="portfolio" data-label="Portfolio" data-empty="Add Portfolio URL">Add Portfolio URL</a>
+    </div>
+  </div>
+</section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 Riya Verma</div>
+    <small>Learning Today. Building Tomorrow. Exploring the World of Data &amp; AI.</small>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<script>
+/* =====================================================
+   EDIT HERE: placeholder values live in this one block.
+   Paste a full URL (https://...) between the quotes and the
+   matching dashed placeholder becomes a real link.
+   ===================================================== */
+const CONFIG = {
+  linkedin:  "",   // e.g. "https://www.linkedin.com/in/your-name"
+  github:    "",   // e.g. "https://github.com/your-username"
+  portfolio: "",   // e.g. "https://your-portfolio.com"
+  projects:  ["", "", ""]  // GitHub repo URLs for projects 1, 2, 3
+};
+
+/* Skills: level 1 = Learning/Exploring, 2 = Practicing, 3 = Building projects */
+const SKILLS = [
+  ["Python", 2, "Practicing"], ["SQL", 2, "Practicing"],
+  ["Pandas / NumPy", 2, "Practicing"], ["Data Visualization", 2, "Practicing"],
+  ["Statistics", 1, "Learning"], ["Machine Learning", 1, "Learning"],
+  ["Generative AI", 1, "Exploring"]
+];
+const skillList = document.getElementById("skillList");
+skillList.innerHTML = SKILLS.map(([n, l, s]) =>
+  `<div class="card skill rv"><div class="skill-top"><strong>${n}</strong><span>${s}</span></div>` +
+  `<div class="steps" role="img" aria-label="${n}: ${s}, step ${l} of 3">` +
+  [1, 2, 3].map(i => `<i class="${i <= l ? "on" : ""}"></i>`).join("") + `</div></div>`).join("");
+
+/* Fill in the "Key Learning" text from the chip lists is not needed; descriptions below */
+const KEY = [
+  "Data cleaning, exploratory data analysis, data visualization, and extracting insights.",
+  "SQL joins, GROUP BY, aggregate functions, subqueries, and analytical thinking.",
+  "Data preprocessing, feature selection, model training, and model evaluation."
+];
+document.querySelectorAll(".project dl").forEach((dl, i) => { dl.lastElementChild.textContent = KEY[i]; });
+
+/* Upgrade placeholders into real links when a URL is set */
+document.querySelectorAll("[data-ph]").forEach(a => {
+  const k = a.dataset.ph;
+  const url = k === "project" ? CONFIG.projects[+a.dataset.i] : CONFIG[k];
+  if (url) { a.href = url; a.target = "_blank"; a.rel = "noopener noreferrer"; a.classList.remove("ph"); a.textContent = a.dataset.label; }
+  else a.addEventListener("click", e => e.preventDefault()); /* stop "#" jumping to top */
+});
+
+/* Mobile menu */
+const burger = document.getElementById("burger"), links = document.getElementById("links");
+const setMenu = o => { links.classList.toggle("open", o); burger.setAttribute("aria-expanded", o); burger.setAttribute("aria-label", o ? "Close menu" : "Open menu"); };
+burger.addEventListener("click", () => setMenu(!links.classList.contains("open")));
+links.addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
+
+/* Typed text */
+const words = ["Data Analytics", "Python", "SQL", "Machine Learning", "Generative AI"];
+const typed = document.getElementById("typed");
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  let w = 0, c = 0, del = false;
+  (function tick() {
+    const word = words[w];
+    typed.textContent = word.slice(0, c);
+    if (!del && c === word.length) { del = true; return setTimeout(tick, 1400); }
+    if (del && c === 0) { del = false; w = (w + 1) % words.length; }
+    c += del ? -1 : 1;
+    setTimeout(tick, del ? 40 : 80);
+  })();
+}
+
+/* Scroll reveal + skill bars */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+}), { threshold: .15 });
+document.querySelectorAll(".rv").forEach(el => io.observe(el));
+
+/* Active nav link */
+const navLinks = [...links.querySelectorAll("a")];
+const spy = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) navLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id));
+}), { rootMargin: "-45% 0px -50% 0px" });
+navLinks.forEach(a => { const s = document.querySelector(a.getAttribute("href")); if (s) spy.observe(s); });
+</script>
+</body>
+</html>
